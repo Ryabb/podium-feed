@@ -37,7 +37,7 @@
 <ol>
 <li>Join the meeting yourself, with your normal Zoom app, signed in as the same Zoom user.</li>
 <li>In Speaker Feed for NDI, enter the meeting ID and passcode and click <b>Start</b>. The app joins as a participant named <b>Speaker Feed</b>.</li>
-<li>The app asks the meeting host for permission to record. Nothing is captured until the host clicks <b>Allow</b>. If the host declines, the app keeps waiting and asks again about once a minute until the host allows it or you click <b>Stop</b>. While it has permission, Zoom shows its normal recording indicator to everyone in the meeting.</li>
+<li>The app asks the meeting host for permission to record. Nothing is captured until the host clicks <b>Allow</b>. The app asks only once. If the host declines, it stays in the meeting without capturing anything; the host can still allow it later (<b>Participants</b>, <b>More</b>, <b>Allow Record</b> next to Speaker Feed) or make it a co-host. Click <b>Stop</b> to leave. While it has permission, Zoom shows its normal recording indicator to everyone in the meeting.</li>
 <li>In OBS (or other NDI software), add the NDI source the app creates. It shows whoever is talking.</li>
 <li>Click <b>Stop</b> to leave the meeting. The app also leaves when you leave the meeting, and stops capturing if the host takes the recording permission away.</li>
 </ol>
@@ -53,7 +53,7 @@
 <h2>Troubleshooting</h2>
 <ul>
 <li><b>"Waiting for you to join"</b>: Zoom only lets the app in after the signed-in user is in the meeting. Join first; the app keeps trying.</li>
-<li><b>No video, only the waiting picture</b>: the host has not allowed recording yet, or their Zoom account doesn't allow participants to record.</li>
+<li><b>No video, only the waiting picture</b>: the host has not allowed recording, or their Zoom account doesn't allow participants to record. The app asks once; after that the host can allow it from the Participants list.</li>
 <li><b>No NDI source in OBS</b>: install the NDI Runtime and check that the app's computer and OBS are on the same network.</li>
 <li>Anything else: see <a href="/speaker-feed-ndi/support/">Support</a>.</li>
 </ul>
