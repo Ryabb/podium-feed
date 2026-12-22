@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Speaker Feed for NDI</title>
+<link rel="stylesheet" href="/speaker-feed-ndi/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="/speaker-feed-ndi/">Speaker Feed for NDI</a>
+<nav><a href="/speaker-feed-ndi/">Guide</a><a href="/speaker-feed-ndi/privacy/">Privacy</a><a href="/speaker-feed-ndi/terms/">Terms</a><a href="/speaker-feed-ndi/support/">Support</a><a href="https://github.com/Ryabb/Zoom-ActiveSpeaker-NDI">Source code</a></nav>
+</header>
+<main>
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: December 22, 2026</p>
+<p>Speaker Feed for NDI ("the app") is free, open-source software that runs entirely on your own computer. The developer does not run any servers for the app and does not receive, collect, store or sell any of your data.</p>
+
+<h2>What the app accesses</h2>
+<ul>
+<li><b>Your Zoom authorization.</b> When you sign in, Zoom gives the app an access token and a refresh token for your Zoom user, limited to the <code>user:read:token</code> permission. The app uses them only to ask Zoom for a short-lived token that lets it join a meeting on your behalf.</li>
+<li><b>Meeting content.</b> While the host has given it permission to record, the app receives the meeting's audio, participants' video, display names, profile pictures and (if you turn that feature on) chat messages from Zoom, including private messages sent to the app.</li>
+</ul>
+
+<h2>How it is used</h2>
+<ul>
+<li>Meeting audio and video are processed in memory to work out who is talking, then sent as an NDI video source on your local network for the software you choose, such as OBS. Like any NDI source, it can be received by other NDI software on the same network. The app does not save audio or video to disk.</li>
+<li>Display names, profile pictures and chat messages are used only to draw name cards and chat pop-ups on that video.</li>
+</ul>
+
+<h2>What is stored, and where</h2>
+<ul>
+<li>Everything stays on the computer where you run the app.</li>
+<li>Your Zoom sign-in (refresh token) is saved encrypted with Windows' own data protection for your Windows user. It is kept until you click <b>Sign out</b>, or until it expires if the app is not used for 90 days.</li>
+<li>Settings, including the meeting ID and passcode you enter, are saved in a settings file next to the app.</li>
+<li>A log file next to the app (<code>logs\ZoomSpeakerNDI.log</code>) records what the app did. It can include meeting IDs, participants' display names and, if chat pop-ups are on, chat messages. It is kept until you delete it.</li>
+<li>Zoom's meeting software, which the app uses, keeps its own logs, crash reports and a picture cache in the <code>%APPDATA%\ZoomSDK</code> folder on your computer. Delete that folder to remove them.</li>
+</ul>
+
+<h2>Sharing</h2>
+<p>The app talks only to Zoom (to sign in and join meetings) and to NDI software on your network. It contains no analytics, advertising or tracking, and the developer never receives your data. During sign-in, Zoom sends your browser back through a page on this website (hosted by GitHub Pages), which passes a one-time sign-in code straight to the app on your computer; the page does not store or send that code anywhere else. GitHub, as the web host, receives normal web request information such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Zoom's handling of your data is covered by <a href="https://www.zoom.com/en/trust/privacy/privacy-statement/">Zoom's Privacy Statement</a>.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Sign out in the app, or remove the app from your Zoom account (Zoom App Marketplace, <b>Manage</b>, <b>Added Apps</b>, <b>Remove</b>), to stop its access.</li>
+<li>Delete the app's folder and the <code>%APPDATA%\ZoomSDK</code> folder to remove everything stored on your computer.</li>
+<li>Meeting hosts can decline or withdraw the recording permission at any time; the app then stops capturing.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The app is not directed at children under 16.</p>
+
+<h2>Changes</h2>
+<p>Changes to this policy are posted on this page with a new date. The full history is public with the source code.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: open an issue at <a href="https://github.com/Ryabb/Zoom-ActiveSpeaker-NDI/issues">https://github.com/Ryabb/Zoom-ActiveSpeaker-NDI/issues</a>.</p>
+</main>
+<footer>Speaker Feed for NDI is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI is a trademark of Vizrt NDI AB.</footer>
+</body>
+</html>
