@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide - Speaker Feed for NDI</title>
-<link rel="stylesheet" href="/speaker-feed-ndi/style.css">
+<title>Guide - Podium Feed</title>
+<link rel="stylesheet" href="/podium-feed/style.css">
 </head>
 <body>
 <header>
-<a class="brand" href="/speaker-feed-ndi/">Speaker Feed for NDI</a>
-<nav><a href="/speaker-feed-ndi/">Guide</a><a href="/speaker-feed-ndi/privacy/">Privacy</a><a href="/speaker-feed-ndi/terms/">Terms</a><a href="/speaker-feed-ndi/support/">Support</a><a href="https://github.com/Ryabb/Zoom-ActiveSpeaker-NDI">Source code</a></nav>
+<a class="brand" href="/podium-feed/">Podium Feed</a>
+<nav><a href="/podium-feed/">Guide</a><a href="/podium-feed/privacy/">Privacy</a><a href="/podium-feed/terms/">Terms</a><a href="/podium-feed/support/">Support</a><a href="https://github.com/Ryabb/PodiumFeed">Source code</a></nav>
 </header>
 <main>
-<h1>Speaker Feed for NDI</h1>
-<p>Speaker Feed for NDI is a Windows app you run on your own computer. It joins a Zoom meeting as a visible participant, follows whoever is talking, and sends that person's video plus the meeting audio to your local network as an NDI source. Video software such as OBS can then show the active speaker on screen or in a stream.</p>
+<h1>Podium Feed</h1>
+<p>Podium Feed is a Windows app you run on your own computer. It joins a Zoom meeting as a visible participant, follows whoever is talking, and sends that person's video plus the meeting audio to your local network as an NDI source. Video software such as OBS can then show the active speaker on screen or in a stream.</p>
 
 <h2>Requirements</h2>
 <ul>
@@ -21,7 +21,7 @@
 <li>The <a href="https://ndi.video/tools/">NDI Runtime</a> 6.3 or later, and NDI-capable software such as OBS with an NDI plugin.</li>
 <li>A Zoom account for the person the app joins on behalf of.</li>
 <li>The Client ID and Client Secret of a Zoom Marketplace app with the Meeting SDK turned on, entered in the app's settings by whoever sets it up. They stay in a settings file on that computer. (Joining meetings hosted on other Zoom accounts needs an app that Zoom has reviewed.)</li>
-<li>The app itself, built from the <a href="https://github.com/Ryabb/Zoom-ActiveSpeaker-NDI">source code</a>.</li>
+<li>The app itself, built from the <a href="https://github.com/Ryabb/PodiumFeed">source code</a>.</li>
 </ul>
 
 <h2>Adding the app</h2>
@@ -36,8 +36,8 @@
 <h2>Using the app</h2>
 <ol>
 <li>Join the meeting yourself, with your normal Zoom app, signed in as the same Zoom user.</li>
-<li>In Speaker Feed for NDI, enter the meeting ID and passcode and click <b>Start</b>. The app joins as a participant named <b>Speaker Feed</b>.</li>
-<li>The app asks the meeting host for permission to record. Nothing is captured until the host clicks <b>Allow</b>. The app asks only once. If the host declines, it stays in the meeting without capturing anything; the host can still allow it later (<b>Participants</b>, <b>More</b>, <b>Allow Record</b> next to Speaker Feed) or make it a co-host. Click <b>Stop</b> to leave. While it has permission, Zoom shows its normal recording indicator to everyone in the meeting.</li>
+<li>In Podium Feed, enter the meeting ID and passcode and click <b>Start</b>. The app joins as a participant named <b>Podium Feed</b>.</li>
+<li>The app asks the meeting host for permission to record. Nothing is captured until the host clicks <b>Allow</b>. The app asks only once. If the host declines, it stays in the meeting without capturing anything; the host can still allow it later (<b>Participants</b>, <b>More</b>, <b>Allow Record</b> next to Podium Feed) or make it a co-host. Click <b>Stop</b> to leave. While it has permission, Zoom shows its normal recording indicator to everyone in the meeting.</li>
 <li>In OBS (or other NDI software), add the NDI source the app creates. It shows whoever is talking.</li>
 <li>Click <b>Stop</b> to leave the meeting. The app also leaves when you leave the meeting, and stops capturing if the host takes the recording permission away.</li>
 </ol>
@@ -45,7 +45,7 @@
 <h2>Removing the app</h2>
 <ol>
 <li>In the app's settings window, click <b>Sign out</b>. This deletes the sign-in saved on your computer.</li>
-<li>Sign in to the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, click <b>Manage</b>, then <b>Added Apps</b>, find Speaker Feed for NDI and click <b>Remove</b>. This cancels the app's access to your Zoom account.</li>
+<li>Sign in to the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, click <b>Manage</b>, then <b>Added Apps</b>, find Podium Feed and click <b>Remove</b>. This cancels the app's access to your Zoom account.</li>
 <li>Delete the app's folder from your computer. That removes its settings and log files too. Also delete the <code>%APPDATA%\ZoomSDK</code> folder, where Zoom's meeting software keeps its own logs and cache.</li>
 </ol>
 <p>Removing the app has no effect on your Zoom account or meetings. The app keeps no data anywhere except on your own computer, so nothing else needs to be deleted.</p>
@@ -55,9 +55,9 @@
 <li><b>"Waiting for you to join"</b>: Zoom only lets the app in after the signed-in user is in the meeting. Join first; the app keeps trying.</li>
 <li><b>No video, only the waiting picture</b>: the host has not allowed recording, or their Zoom account doesn't allow participants to record. The app asks once; after that the host can allow it from the Participants list.</li>
 <li><b>No NDI source in OBS</b>: install the NDI Runtime and check that the app's computer and OBS are on the same network.</li>
-<li>Anything else: see <a href="/speaker-feed-ndi/support/">Support</a>.</li>
+<li>Anything else: see <a href="/podium-feed/support/">Support</a>.</li>
 </ul>
 </main>
-<footer>Speaker Feed for NDI is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI is a trademark of Vizrt NDI AB.</footer>
+<footer>Podium Feed is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI is a trademark of Vizrt NDI AB.</footer>
 </body>
 </html>
