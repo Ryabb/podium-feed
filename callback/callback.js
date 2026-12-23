@@ -9,12 +9,12 @@
   if (error) {
     msg.textContent = 'Zoom did not complete the sign-in. You can close this page and try again from the app.';
   } else if (code && !state && ok.test(code)) {
-    msg.textContent = 'Authorized. Open Podium Feed and click "Sign in with Zoom" to finish.';
+    msg.textContent = 'Authorized. Open SimpleSpeaker Feed and click "Sign in with Zoom" to finish.';
   } else if (code && state && ok.test(code) && ok.test(state)) {
     msg.textContent = 'Returning to the app on this computer. If nothing happens, make sure the app is open and click "Sign in with Zoom" again.';
     window.location.replace('http://127.0.0.1:' + PORT + '/callback?code=' +
       encodeURIComponent(code) + '&state=' + encodeURIComponent(state));
   } else {
-    msg.textContent = 'This page is only used while signing in to Podium Feed.';
+    msg.textContent = 'This page is only used while signing in to SimpleSpeaker Feed.';
   }
 })();
