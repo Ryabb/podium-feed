@@ -3,61 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide - SimpleSpeaker Feed</title>
-<link rel="stylesheet" href="/simplespeaker-feed/style.css">
+<title>SimpleSpeaker Feed</title>
+<meta name="description" content="SimpleSpeaker Feed joins your Zoom meeting, follows the active speaker and sends their video and the meeting audio to OBS as one NDI source.">
+<meta name="theme-color" content="#080d19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SimpleSpeaker Feed">
+<meta property="og:description" content="SimpleSpeaker Feed joins your Zoom meeting, follows the active speaker and sends their video and the meeting audio to OBS as one NDI source.">
+<meta property="og:url" content="https://ryabb.github.io/simplespeaker-feed/">
+<meta property="og:image" content="https://ryabb.github.io/simplespeaker-feed/assets/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<a class="brand" href="/simplespeaker-feed/">SimpleSpeaker Feed</a>
-<nav><a href="/simplespeaker-feed/">Guide</a><a href="/simplespeaker-feed/privacy/">Privacy</a><a href="/simplespeaker-feed/terms/">Terms</a><a href="/simplespeaker-feed/support/">Support</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed">Source code</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="./"><img src="assets/img/icon.png" alt="" width="30" height="30"><span>SimpleSpeaker <em>Feed</em></span></a>
+<nav class="nav" aria-label="Site"><a href="./" aria-current=page>Overview</a><a href="how-it-works/">How it works</a><a href="guide/">Guide</a><a href="support/">Support</a></nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/Ryabb/SimpleSpeakerFeed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+</div>
 </header>
-<main>
-<h1>SimpleSpeaker Feed</h1>
-<p>SimpleSpeaker Feed is a Windows app you run on your own computer. It joins a Zoom meeting as a visible participant, follows whoever is talking, and sends that person's video plus the meeting audio to your local network as an NDI source. Video software such as OBS can then show the active speaker on screen or in a stream.</p>
+<main id="main">
 
-<h2>Requirements</h2>
-<ul>
-<li>A Windows 10 or 11 (64-bit) computer.</li>
-<li>The <a href="https://ndi.video/tools/">NDI Runtime</a> 6.3 or later, and NDI-capable software such as OBS with an NDI plugin.</li>
-<li>A Zoom account for the person the app joins on behalf of.</li>
-<li>The Client ID and Client Secret of a Zoom Marketplace app with the Meeting SDK turned on, entered in the app's settings by whoever sets it up. They stay in a settings file on that computer. (Joining meetings hosted on other Zoom accounts needs an app that Zoom has reviewed.)</li>
-<li>The app itself, built from the <a href="https://github.com/Ryabb/SimpleSpeakerFeed">source code</a>.</li>
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow"><span class="dot"></span>Free and open source · Windows 10 and 11</span>
+<h1>The active Zoom speaker, <span class="grad">live in OBS.</span></h1>
+<p class="lead">SimpleSpeaker Feed joins your Zoom meeting as a participant, follows the active speaker and sends their video with the meeting audio to OBS as one NDI source. No Zoom Rooms license, no capture card, no extra laptop running Zoom full screen.</p>
+<div class="cta">
+<a class="btn btn-primary" href="guide/">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn-ghost" href="https://github.com/Ryabb/SimpleSpeakerFeed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View source</a>
+</div>
+<div class="stack"><span class="chip">Zoom Meeting SDK</span><span class="chip">NDI 6</span><span class="chip">OBS + DistroAV</span><span class="chip">C++17</span><span class="chip">MIT</span></div>
+</div>
+<div class="hero-visual">
+<div class="monitor"><img src="assets/img/output-card-chat.png" alt="The NDI output in OBS: a speaker card for Jane Doe with three chat pop-ups" width="1280" height="720"><span class="tally">LIVE</span><span class="src">NDI · ZOOM ACTIVE SPEAKER</span></div>
+<img class="float-window" src="assets/img/15-meeting-live-dark.png" alt="The SimpleSpeaker Feed settings window while live" width="862" height="672">
+<img class="float-tray" src="assets/img/27-tray-live-dark.png" alt="The tray pop-up" width="340" height="168">
+</div>
+</div>
+</section>
+
+<section id="what">
+<div class="wrap">
+<div class="section-head"><span class="kicker">What it does</span><h2>From a Zoom meeting to your stream, in three steps</h2><p>Run it on any Windows PC on the same network as OBS. It does the camera work for you.</p></div>
+<div class="flow">
+<div class="flow-card"><span class="num">1</span><h3>Joins the meeting</h3><p>It joins as a named participant using the Zoom Meeting SDK. It asks the host once for recording permission, and Zoom shows its normal recording notice.</p><span class="tag">Zoom Meeting SDK</span></div>
+<div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="flow-card"><span class="num">2</span><h3>Follows the speaker</h3><p>It listens to each participant's audio separately and cuts to the loudest person, with rules that stop it jumping around.</p><span class="tag">per-person audio levels</span></div>
+<div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="flow-card"><span class="num">3</span><h3>Sends one NDI source</h3><p>The speaker's video and the mixed meeting audio go out as <b>ZOOM ACTIVE SPEAKER</b>. Add it to any OBS scene like a camera.</p><span class="tag">NDI → OBS</span></div>
+</div>
+</div>
+</section>
+
+<section id="features" class="section-alt">
+<div class="wrap">
+<div class="section-head"><span class="kicker">Features</span><h2>Built for live production</h2><p>Everything you need to show a remote speaker in a stream, a hall or on a lobby screen.</p></div>
+<div class="grid">
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg></div><h3>Automatic speaker switching</h3><p>Cuts to whoever is talking. A switch delay and a minimum time on each speaker keep the picture from flickering.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></div><h3>Video and audio in one source</h3><p>The speaker's video, requested at 360p, 720p or 1080p, plus the mixed meeting audio, as a single NDI source.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></div><h3>Camera-off speakers</h3><p>Shows their Zoom profile picture and name, or colored initials. Or skip people without video.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg></div><h3>When nobody talks</h3><p>Hold the last speaker, or switch to your own picture, transparency or black after a few seconds.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L3.5 20l1.6-4.7A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div><h3>Chat pop-ups</h3><p>Meeting chat pops up and fades out, drawn on the video or as its own see-through NDI source.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9 9v11"/></svg></div><h3>A proper Windows app</h3><p>Windows 11-style settings window with light and dark themes. Changes save by themselves.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></div><h3>Status in the tray</h3><p>The tray icon shows the status at a glance. Click it to see who is on air. Errors pop up there too.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M13 4v16M18 4v9"/></svg></div><h3>Test pattern</h3><p>Color bars, a tone and sample chat, so you can check the path to OBS without a meeting.</p></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg></div><h3>Scriptable</h3><p>Runs from the command line too, and leaves the meeting when a STOP file appears next to it.</p></article>
+</div>
+</div>
+</section>
+
+<section id="tour">
+<div class="wrap">
+<div class="section-head"><span class="kicker">Tour</span><h2>A settings window you can hand to anyone</h2><p>Double-click the app to open it. Enter the meeting ID, press <b>Join meeting</b>, and watch who is on air.</p></div>
+<input class="tour-input" type="radio" name="tour" id="tour-1" checked aria-label="Meeting">
+<input class="tour-input" type="radio" name="tour" id="tour-2" aria-label="Camera-off speaker">
+<input class="tour-input" type="radio" name="tour" id="tour-3" aria-label="Video output">
+<input class="tour-input" type="radio" name="tour" id="tour-4" aria-label="When nobody talks">
+<input class="tour-input" type="radio" name="tour" id="tour-5" aria-label="Chat pop-ups">
+<input class="tour-input" type="radio" name="tour" id="tour-6" aria-label="Tray pop-up">
+<div class="tour">
+<div class="tour-tabs">
+<label for="tour-1"><b>Meeting</b><span>Who is on air, time on air, recent activity</span></label>
+<label for="tour-2"><b>Camera-off speaker</b><span>Profile picture or initials instead of video</span></label>
+<label for="tour-3"><b>Video output</b><span>Source name, resolution, meeting audio</span></label>
+<label for="tour-4"><b>When nobody talks</b><span>Hold, picture, transparent or black</span></label>
+<label for="tour-5"><b>Chat pop-ups</b><span>Overlay or a separate source</span></label>
+<label for="tour-6"><b>Tray pop-up</b><span>Who is on air, from the taskbar</span></label>
+</div>
+<div class="tour-stage">
+<figure class="tour-panel p1"><img src="assets/img/15-meeting-live-dark.png" alt="Meeting screen" loading="lazy" width="862" height="672"><figcaption>The Meeting page while live: the person on air, the meeting, time on air and what the app did.</figcaption></figure>
+<figure class="tour-panel p2"><img src="assets/img/16-meeting-card-dark.png" alt="Camera-off speaker screen" loading="lazy" width="862" height="672"><figcaption>When the person talking has no video, the feed shows their profile picture and name.</figcaption></figure>
+<figure class="tour-panel p3"><img src="assets/img/19-output-dark.png" alt="Video output screen" loading="lazy" width="862" height="672"><figcaption>Pick the NDI source name, the resolution and whether to include the meeting audio.</figcaption></figure>
+<figure class="tour-panel p4"><img src="assets/img/23-idle-picture-dark.png" alt="When nobody talks screen" loading="lazy" width="862" height="672"><figcaption>Choose what the feed shows during silence, and how long to wait first.</figcaption></figure>
+<figure class="tour-panel p5"><img src="assets/img/24-chat-dark.png" alt="Chat pop-ups screen" loading="lazy" width="862" height="672"><figcaption>Turn chat pop-ups on, choose where they go, how long they stay and how big they are.</figcaption></figure>
+<figure class="tour-panel p6 tray"><img src="assets/img/27-tray-live-dark.png" alt="Tray pop-up screen" loading="lazy" width="340" height="168"><figcaption>Click the tray icon for the current speaker, and leave the meeting from there.</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section id="output" class="section-alt">
+<div class="wrap">
+<div class="section-head"><span class="kicker">The output</span><h2>What OBS receives</h2><p>One NDI source for the speaker, and an optional second one just for chat.</p></div>
+<div class="shots">
+<figure class="shot"><img src="assets/img/output-card-chat.png" alt="Camera-off speaker card with chat pop-ups" loading="lazy" width="1280" height="720"><figcaption><span class="t">Speaker card with chat</span>A camera-off speaker, with chat drawn on top (<code>CHAT=overlay</code>).</figcaption></figure>
+<figure class="shot"><img src="assets/img/output-chat-source.png" alt="Chat pop-ups on a transparent background" loading="lazy" width="1280" height="720"><figcaption><span class="t">Chat as its own source</span>A see-through <b>ZOOM CHAT</b> source you can place anywhere (<code>CHAT=source</code>).</figcaption></figure>
+<figure class="shot"><img src="assets/img/output-test-pattern.png" alt="Test pattern with sample chat" loading="lazy" width="1280" height="720"><figcaption><span class="t">Test pattern</span>Color bars, a tone and sample chat to check NDI and OBS before the meeting.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="switching">
+<div class="wrap split">
+<div>
+<span class="kicker">Speaker switching</span>
+<h2>Cuts like a person would</h2>
+<p>Zoom gives the app each participant's audio on its own. SimpleSpeaker Feed measures how loud each person is many times a second and only cuts when someone has clearly taken over. Coughs, short replies and people talking over each other don't make the picture jump.</p>
+<a class="btn btn-ghost" href="how-it-works/#switching">How switching works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="stats">
+<div class="stat"><div class="v">600<small>ms</small></div><div class="k">SWITCH_DELAY_MS</div><p>Someone must be the loudest this long before the feed cuts to them.</p></div>
+<div class="stat"><div class="v">2<small>s</small></div><div class="k">MIN_HOLD_MS</div><p>The shortest time the feed stays on one speaker.</p></div>
+<div class="stat"><div class="v">−45<small>dB</small></div><div class="k">SILENCE_DB</div><p>Anything quieter doesn't count as talking.</p></div>
+<div class="stat"><div class="v">5<small>s</small></div><div class="k">IDLE_AFTER_MS</div><p>Silence this long before showing the idle picture, if you use one.</p></div>
+</div>
+</div>
+</section>
+
+<section id="privacy">
+<div class="wrap">
+<div class="band">
+<div>
+<span class="kicker">Privacy</span>
+<h2>Runs on your PC. Nothing else.</h2>
+<p>There is no SimpleSpeaker Feed server or account. The app talks to Zoom and to NDI software on your network, and that's it.</p>
+</div>
+<ul class="checks">
+<li><b>The host stays in control.</b> Nothing is captured until the host allows recording, and the app asks only once.</li>
+<li><b>No audio or video is saved.</b> It's handled in memory and sent straight to NDI.</li>
+<li><b>No analytics or tracking.</b> Settings and logs stay on your PC, next to the app. <a href="privacy/">Privacy Policy</a></li>
 </ul>
+</div>
+</div>
+</section>
 
-<h2>Adding the app</h2>
-<ol>
-<li>Start the app and open its settings window.</li>
-<li>Click <b>Sign in with Zoom</b>. Your browser opens Zoom's authorization page.</li>
-<li>Sign in to Zoom and click <b>Allow</b>. The browser returns to this site, which hands the result back to the app on your computer, and the app shows that you are signed in.</li>
-<li>If you added the app from the Zoom App Marketplace instead, the browser shows "Authorized". Open the app and click <b>Sign in with Zoom</b> to finish.</li>
+<section id="start" class="section-alt">
+<div class="wrap">
+<div class="section-head"><span class="kicker">Get started</span><h2>Up and running in an afternoon</h2><p>You need a Windows PC, a Zoom account and OBS with the DistroAV plugin.</p></div>
+<ol class="steps">
+<li><h3>Create a Zoom app</h3><p>A General App in the Zoom Marketplace with the Meeting SDK turned on. In Zoom's recording settings, let hosts give participants permission to record locally.</p></li>
+<li><h3>Install NDI and OBS</h3><p>OBS Studio and the DistroAV plugin through winget, plus the NDI Runtime 6.3 or later.</p></li>
+<li><h3>Build and configure</h3><p>Clone the repository, run <code>scripts\build.ps1</code> with the Zoom Meeting SDK for Windows, and put the app's Client ID and Secret in <code>.env</code>.</p></li>
+<li><h3>Join and add the source</h3><p>Enter the meeting ID, press <b>Join meeting</b>, then add <b>ZOOM ACTIVE SPEAKER</b> in OBS.</p></li>
 </ol>
-<p>The app asks Zoom for one permission, <code>user:read:token</code>. It uses it only to get a short-lived token that lets the app join a meeting on your behalf while you are in that meeting.</p>
+<div class="cta"><a class="btn btn-primary" href="guide/">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://github.com/Ryabb/SimpleSpeakerFeed#installation"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Build instructions</a></div>
+</div>
+</section>
 
-<h2>Using the app</h2>
-<ol>
-<li>Join the meeting yourself, with your normal Zoom app, signed in as the same Zoom user.</li>
-<li>In SimpleSpeaker Feed, enter the meeting ID and passcode and click <b>Start</b>. The app joins as a participant named <b>SimpleSpeaker Feed</b>.</li>
-<li>The app asks the meeting host for permission to record. Nothing is captured until the host clicks <b>Allow</b>. The app asks only once. If the host declines, it stays in the meeting without capturing anything; the host can still allow it later (<b>Participants</b>, <b>More</b>, <b>Allow Record</b> next to SimpleSpeaker Feed) or make it a co-host. Click <b>Stop</b> to leave. While it has permission, Zoom shows its normal recording indicator to everyone in the meeting.</li>
-<li>In OBS (or other NDI software), add the NDI source the app creates. It shows whoever is talking.</li>
-<li>Click <b>Stop</b> to leave the meeting. The app also leaves when you leave the meeting, and stops capturing if the host takes the recording permission away.</li>
-</ol>
-
-<h2>Removing the app</h2>
-<ol>
-<li>In the app's settings window, click <b>Sign out</b>. This deletes the sign-in saved on your computer.</li>
-<li>Sign in to the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, click <b>Manage</b>, then <b>Added Apps</b>, find SimpleSpeaker Feed and click <b>Remove</b>. This cancels the app's access to your Zoom account.</li>
-<li>Delete the app's folder from your computer. That removes its settings and log files too. Also delete the <code>%APPDATA%\ZoomSDK</code> folder, where Zoom's meeting software keeps its own logs and cache.</li>
-</ol>
-<p>Removing the app has no effect on your Zoom account or meetings. The app keeps no data anywhere except on your own computer, so nothing else needs to be deleted.</p>
-
-<h2>Troubleshooting</h2>
-<ul>
-<li><b>"Waiting for you to join"</b>: Zoom only lets the app in after the signed-in user is in the meeting. Join first; the app keeps trying.</li>
-<li><b>No video, only the waiting picture</b>: the host has not allowed recording, or their Zoom account doesn't allow participants to record. The app asks once; after that the host can allow it from the Participants list.</li>
-<li><b>No NDI source in OBS</b>: install the NDI Runtime and check that the app's computer and OBS are on the same network.</li>
-<li>Anything else: see <a href="/simplespeaker-feed/support/">Support</a>.</li>
-</ul>
 </main>
-<footer>SimpleSpeaker Feed is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI is a trademark of Vizrt NDI AB.</footer>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="brand" href="./"><img src="assets/img/icon.png" alt="" width="30" height="30"><span>SimpleSpeaker <em>Feed</em></span></a>
+<p>A free, open-source Windows app that puts the active Zoom speaker into OBS as one NDI source.</p>
+</div>
+<nav aria-label="Product"><b>Product</b><a href="./#features">Features</a><a href="how-it-works/">How it works</a><a href="guide/">Guide</a></nav>
+<nav aria-label="Project"><b>Project</b><a href="https://github.com/Ryabb/SimpleSpeakerFeed">Source code</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed/issues">Issues</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed/blob/main/LICENSE">MIT License</a></nav>
+<nav aria-label="Legal"><b>Help &amp; legal</b><a href="support/">Support</a><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a></nav>
+</div>
+<p class="legal">SimpleSpeaker Feed is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI® is a registered trademark of Vizrt NDI AB.</p>
+</div>
+</footer>
 </body>
 </html>

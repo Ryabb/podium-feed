@@ -3,32 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy - SimpleSpeaker Feed</title>
-<link rel="stylesheet" href="/simplespeaker-feed/style.css">
+<title>Privacy Policy · SimpleSpeaker Feed</title>
+<meta name="description" content="Privacy Policy for SimpleSpeaker Feed.">
+<meta name="theme-color" content="#080d19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy · SimpleSpeaker Feed">
+<meta property="og:description" content="Privacy Policy for SimpleSpeaker Feed.">
+<meta property="og:url" content="https://ryabb.github.io/simplespeaker-feed/privacy/">
+<meta property="og:image" content="https://ryabb.github.io/simplespeaker-feed/assets/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header>
-<a class="brand" href="/simplespeaker-feed/">SimpleSpeaker Feed</a>
-<nav><a href="/simplespeaker-feed/">Guide</a><a href="/simplespeaker-feed/privacy/">Privacy</a><a href="/simplespeaker-feed/terms/">Terms</a><a href="/simplespeaker-feed/support/">Support</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed">Source code</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="../"><img src="../assets/img/icon.png" alt="" width="30" height="30"><span>SimpleSpeaker <em>Feed</em></span></a>
+<nav class="nav" aria-label="Site"><a href="../">Overview</a><a href="../how-it-works/">How it works</a><a href="../guide/">Guide</a><a href="../support/">Support</a></nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/Ryabb/SimpleSpeakerFeed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+</div>
 </header>
-<main>
+<main id="main">
+
+<div class="page-hero"><div class="wrap">
+<span class="kicker">Legal</span>
 <h1>Privacy Policy</h1>
+<p class="lead">What the app accesses, what it keeps, and where. In short: everything stays on your computer.</p>
 <p class="updated">Last updated: December 22, 2026</p>
+</div></div>
+<div class="wrap docs">
+<aside class="toc"><b>On this page</b><a href="#accesses">What it accesses</a><a href="#use">How it is used</a><a href="#stored">What is stored</a><a href="#sharing">Sharing</a><a href="#choices">Your choices</a><a href="#rights">Your rights</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></aside>
+<article class="prose">
+
 <p>SimpleSpeaker Feed ("the app") is free, open-source software that runs entirely on your own computer. The developer does not run any servers for the app and does not receive, collect, store or sell any of your data.</p>
 
-<h2>What the app accesses</h2>
+<h2 id="accesses">What the app accesses</h2>
 <ul>
 <li><b>Your Zoom authorization.</b> When you sign in, Zoom gives the app an access token and a refresh token for your Zoom user, limited to the <code>user:read:token</code> permission. The app uses them only to ask Zoom for a short-lived token that lets it join a meeting on your behalf.</li>
 <li><b>Meeting content.</b> While the host has given it permission to record, the app receives the meeting's audio, participants' video, display names, profile pictures and (if you turn that feature on) chat messages from Zoom, including private messages sent to the app.</li>
 </ul>
 
-<h2>How it is used</h2>
+<h2 id="use">How it is used</h2>
 <ul>
 <li>Meeting audio and video are processed in memory to work out who is talking, then sent as an NDI video source on your local network for the software you choose, such as OBS. Like any NDI source, it can be received by other NDI software on the same network. The app does not save audio or video to disk.</li>
 <li>Display names, profile pictures and chat messages are used only to draw name cards and chat pop-ups on that video.</li>
 </ul>
 
-<h2>What is stored, and where</h2>
+<h2 id="stored">What is stored, and where</h2>
 <ul>
 <li>Everything stays on the computer where you run the app.</li>
 <li>Your Zoom sign-in (refresh token) is saved encrypted with Windows' own data protection for your Windows user. It is kept until you click <b>Sign out</b>, or until it expires if the app is not used for 90 days.</li>
@@ -37,28 +59,45 @@
 <li>Zoom's meeting software, which the app uses, keeps its own logs, crash reports and a picture cache in the <code>%APPDATA%\ZoomSDK</code> folder on your computer. Delete that folder to remove them.</li>
 </ul>
 
-<h2>Sharing</h2>
+<h2 id="sharing">Sharing</h2>
 <p>The app talks only to Zoom (to sign in and join meetings) and to NDI software on your network. It contains no analytics, advertising or tracking, and the developer never receives your data. During sign-in, Zoom sends your browser back through a page on this website (hosted by GitHub Pages), which passes a one-time sign-in code straight to the app on your computer; the page does not store or send that code anywhere else. GitHub, as the web host, receives normal web request information such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Zoom's handling of your data is covered by <a href="https://www.zoom.com/en/trust/privacy/privacy-statement/">Zoom's Privacy Statement</a>.</p>
 
-<h2>Your choices</h2>
+<h2 id="choices">Your choices</h2>
 <ul>
 <li>Sign out in the app, or remove the app from your Zoom account (Zoom App Marketplace, <b>Manage</b>, <b>Added Apps</b>, <b>Remove</b>), to stop its access.</li>
 <li>Delete the app's folder and the <code>%APPDATA%\ZoomSDK</code> folder to remove everything stored on your computer.</li>
 <li>Meeting hosts can decline or withdraw the recording permission at any time; the app then stops capturing.</li>
 </ul>
 
-<h2>Your rights</h2>
+<h2 id="rights">Your rights</h2>
 <p>Depending on where you live (for example under the GDPR in the EU/UK or the CCPA in California), you may have the right to access, correct, delete or get a copy of your personal data, to object to or restrict its use, and to complain to your local data protection authority. The developer does not collect or hold any personal data about you, so there is nothing for the developer to hand over or delete: everything the app keeps is on your own computer, and you can view or delete it yourself as described above. For data Zoom holds about you, use <a href="https://www.zoom.com/en/trust/privacy/privacy-statement/">Zoom's privacy rights process</a>. To ask a question or make a request, use the contact details below; there is no charge, and we will reply within 30 days.</p>
 
-<h2>Children</h2>
+<h2 id="children">Children</h2>
 <p>The app is not directed at children under 16.</p>
 
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>Changes to this policy are posted on this page with a new date. The full history is public with the source code.</p>
 
-<h2>Contact</h2>
+<h2 id="contact">Contact</h2>
 <p>Questions about this policy: email <a href="mailto:45184123+Ryabb@users.noreply.github.com">45184123+Ryabb@users.noreply.github.com</a> or open an issue at <a href="https://github.com/Ryabb/SimpleSpeakerFeed/issues">https://github.com/Ryabb/SimpleSpeakerFeed/issues</a>.</p>
+
+</article>
+</div>
+
 </main>
-<footer>SimpleSpeaker Feed is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI is a trademark of Vizrt NDI AB.</footer>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="brand" href="../"><img src="../assets/img/icon.png" alt="" width="30" height="30"><span>SimpleSpeaker <em>Feed</em></span></a>
+<p>A free, open-source Windows app that puts the active Zoom speaker into OBS as one NDI source.</p>
+</div>
+<nav aria-label="Product"><b>Product</b><a href="../#features">Features</a><a href="../how-it-works/">How it works</a><a href="../guide/">Guide</a></nav>
+<nav aria-label="Project"><b>Project</b><a href="https://github.com/Ryabb/SimpleSpeakerFeed">Source code</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed/issues">Issues</a><a href="https://github.com/Ryabb/SimpleSpeakerFeed/blob/main/LICENSE">MIT License</a></nav>
+<nav aria-label="Legal"><b>Help &amp; legal</b><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></nav>
+</div>
+<p class="legal">SimpleSpeaker Feed is free, open-source software (MIT License). It is not made by or affiliated with Zoom Communications or Vizrt NDI. Zoom is a trademark of Zoom Communications, Inc. NDI® is a registered trademark of Vizrt NDI AB.</p>
+</div>
+</footer>
 </body>
 </html>

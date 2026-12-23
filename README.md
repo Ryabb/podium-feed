@@ -1,1 +1,1 @@
-Pages for SimpleSpeaker Feed: guide, privacy policy, terms, support, and the Zoom sign-in return page. Served with GitHub Pages.
+Website for SimpleSpeaker Feed: overview, how it works, guide, privacy policy, terms, support, and the Zoom sign-in return page. Plain static HTML and CSS served with GitHub Pages; links are relative, so it works under any base path.
