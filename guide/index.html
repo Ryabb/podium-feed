@@ -43,8 +43,8 @@
 <li>A Windows 10 or 11 (64-bit) computer.</li>
 <li>The <a href="https://ndi.video/tools/">NDI Runtime</a> 6.3 or later, and NDI-capable software such as OBS with an NDI plugin.</li>
 <li>A Zoom account for the person the app joins on behalf of.</li>
-<li>The Client ID and Client Secret of a Zoom Marketplace app with the Meeting SDK turned on, entered in the app's settings by whoever sets it up. They stay in a settings file on that computer. (Joining meetings hosted on other Zoom accounts needs an app that Zoom has reviewed.)</li>
-<li>The app itself, built from the <a href="https://github.com/Ryabb/SimpleSpeakerFeed">source code</a>. The <a href="https://github.com/Ryabb/SimpleSpeakerFeed#installation">README</a> has the build steps.</li>
+<li>The app itself: download the zip from the <a href="https://github.com/Ryabb/SimpleSpeakerFeed/releases/latest">latest release</a> and unzip it anywhere, or build it from the <a href="https://github.com/Ryabb/SimpleSpeakerFeed">source code</a> (the <a href="https://github.com/Ryabb/SimpleSpeakerFeed#installation">README</a> has the steps).</li>
+<li>Nothing else from Zoom: you don't need a Zoom app or keys of your own. (If you'd rather use your own Zoom Marketplace app, put its Client ID and Secret in the app's <code>.env</code> file; see the README.)</li>
 </ul>
 
 <h2 id="adding">Adding the app</h2>
@@ -70,9 +70,9 @@
 <ol class="numbered">
 <li>In the app's settings window, click <b>Sign out</b>. This deletes the sign-in saved on your computer.</li>
 <li>Sign in to the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, click <b>Manage</b>, then <b>Added Apps</b>, find SimpleSpeaker Feed and click <b>Remove</b>. This cancels the app's access to your Zoom account.</li>
-<li>Delete the app's folder from your computer. That removes its settings and log files too. Also delete the <code>%APPDATA%\ZoomSDK</code> folder, where Zoom's meeting software keeps its own logs and cache.</li>
+<li>Delete the app's folder from your computer. That removes its settings and log files too. Also delete the <code>%LOCALAPPDATA%\SimpleSpeaker Feed</code> folder (the saved sign-in, if you didn't sign out) and the <code>%APPDATA%\ZoomSDK</code> folder, where Zoom's meeting software keeps its own logs and cache.</li>
 </ol>
-<p>Removing the app has no effect on your Zoom account or meetings. The app keeps no data anywhere except on your own computer, so nothing else needs to be deleted.</p>
+<p>Removing the app has no effect on your Zoom account or meetings. The app keeps data only on your own computer, and the sign-in service stores nothing, so nothing else needs to be deleted.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul class="faq">

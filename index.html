@@ -139,8 +139,8 @@
 <div class="band">
 <div>
 <span class="kicker">Privacy</span>
-<h2>Runs on your PC. Nothing else.</h2>
-<p>There is no SimpleSpeaker Feed server or account. The app talks to Zoom and to NDI software on your network, and that's it.</p>
+<h2>Runs on your PC. Keeps nothing anywhere else.</h2>
+<p>There's no SimpleSpeaker Feed account. A small sign-in service swaps your Zoom sign-in for the short-lived tokens Zoom requires, and stores nothing. Everything else happens between your PC, Zoom and NDI software on your network.</p>
 </div>
 <ul class="checks">
 <li><b>The host stays in control.</b> Nothing is captured until the host allows recording, and the app asks only once.</li>
@@ -153,12 +153,12 @@
 
 <section id="start" class="section-alt">
 <div class="wrap">
-<div class="section-head"><span class="kicker">Get started</span><h2>Up and running in an afternoon</h2><p>You need a Windows PC, a Zoom account and OBS with the DistroAV plugin.</p></div>
+<div class="section-head"><span class="kicker">Get started</span><h2>Up and running in a few minutes</h2><p>You need a Windows PC, a Zoom account and OBS with the DistroAV plugin.</p></div>
 <ol class="steps">
-<li><h3>Create a Zoom app</h3><p>A General App in the Zoom Marketplace with the Meeting SDK turned on. In Zoom's recording settings, let hosts give participants permission to record locally.</p></li>
+<li><h3>Download the app</h3><p>Unzip the latest release from GitHub anywhere on your PC. No installer, no Zoom app or keys of your own.</p></li>
 <li><h3>Install NDI and OBS</h3><p>OBS Studio and the DistroAV plugin through winget, plus the NDI Runtime 6.3 or later.</p></li>
-<li><h3>Build and configure</h3><p>Clone the repository, run <code>scripts\build.ps1</code> with the Zoom Meeting SDK for Windows, and put the app's Client ID and Secret in <code>.env</code>.</p></li>
-<li><h3>Join and add the source</h3><p>Enter the meeting ID, press <b>Join meeting</b>, then add <b>ZOOM ACTIVE SPEAKER</b> in OBS.</p></li>
+<li><h3>Sign in with Zoom</h3><p>Click <b>Sign in with Zoom</b> and <b>Allow</b>. In Zoom's recording settings, let hosts give participants permission to record locally.</p></li>
+<li><h3>Join and add the source</h3><p>Join the meeting in Zoom, press <b>Join meeting</b>, then add <b>ZOOM ACTIVE SPEAKER</b> in OBS.</p></li>
 </ol>
 <div class="cta"><a class="btn btn-primary" href="guide/">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://github.com/Ryabb/SimpleSpeakerFeed#installation"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Build instructions</a></div>
 </div>

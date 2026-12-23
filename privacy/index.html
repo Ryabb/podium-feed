@@ -33,10 +33,10 @@
 <p class="updated">Last updated: December 22, 2026</p>
 </div></div>
 <div class="wrap docs">
-<aside class="toc"><b>On this page</b><a href="#accesses">What it accesses</a><a href="#use">How it is used</a><a href="#stored">What is stored</a><a href="#sharing">Sharing</a><a href="#choices">Your choices</a><a href="#rights">Your rights</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></aside>
+<aside class="toc"><b>On this page</b><a href="#accesses">What it accesses</a><a href="#use">How it is used</a><a href="#stored">What is stored</a><a href="#service">Sign-in service</a><a href="#sharing">Sharing</a><a href="#choices">Your choices</a><a href="#rights">Your rights</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a></aside>
 <article class="prose">
 
-<p>SimpleSpeaker Feed ("the app") is free, open-source software that runs entirely on your own computer. The developer does not run any servers for the app and does not receive, collect, store or sell any of your data.</p>
+<p>SimpleSpeaker Feed ("the app") is free, open-source software that runs on your own computer. The developer runs one small sign-in service that the app uses while you sign in with Zoom and each time it joins a meeting (see <a href="#service">The sign-in service</a>). The service stores nothing, and the developer does not collect, store or sell any of your data.</p>
 
 <h2 id="accesses">What the app accesses</h2>
 <ul>
@@ -53,19 +53,28 @@
 <h2 id="stored">What is stored, and where</h2>
 <ul>
 <li>Everything stays on the computer where you run the app.</li>
-<li>Your Zoom sign-in (refresh token) is saved encrypted with Windows' own data protection for your Windows user. It is kept until you click <b>Sign out</b>, or until it expires if the app is not used for 90 days.</li>
+<li>Your Zoom sign-in (refresh token) is saved in <code>%LOCALAPPDATA%\SimpleSpeaker Feed</code>, encrypted with Windows' own data protection for your Windows user. It is kept until you click <b>Sign out</b>, or until it expires if the app is not used for 90 days.</li>
 <li>Settings, including the meeting ID and passcode you enter, are saved in a settings file next to the app.</li>
 <li>A log file next to the app (<code>logs\SimpleSpeakerFeed.log</code>) records what the app did. It can include meeting IDs, participants' display names and, if chat pop-ups are on, chat messages. It is kept until you delete it.</li>
 <li>Zoom's meeting software, which the app uses, keeps its own logs, crash reports and a picture cache in the <code>%APPDATA%\ZoomSDK</code> folder on your computer. Delete that folder to remove them.</li>
 </ul>
 
+<h2 id="service">The sign-in service</h2>
+<p>Zoom requires a secret key to sign in users and to let the app join meetings, and a secret can't be kept safe inside a downloadable app. So the developer runs a small service on Cloudflare Workers that holds it. The app sends it:</p>
+<ul>
+<li>while you sign in: the one-time sign-in code from Zoom, which the service exchanges with Zoom for your access and refresh tokens and hands back to the app;</li>
+<li>when the access token runs out: your refresh token, which the service exchanges with Zoom for new tokens;</li>
+<li>when the app joins: the meeting ID and your access token. The service asks Zoom for the on-behalf token for that meeting and returns it with a short-lived Meeting SDK token.</li>
+</ul>
+<p>The service uses these only to answer that one request. It has no database, keeps no logs of them, and doesn't send them anywhere except to Zoom. Cloudflare, which runs it, receives normal web request information such as your IP address under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. If you use your own Zoom app's Client ID and Secret instead, the app doesn't use the service at all.</p>
+
 <h2 id="sharing">Sharing</h2>
-<p>The app talks only to Zoom (to sign in and join meetings) and to NDI software on your network. It contains no analytics, advertising or tracking, and the developer never receives your data. During sign-in, Zoom sends your browser back through a page on this website (hosted by GitHub Pages), which passes a one-time sign-in code straight to the app on your computer; the page does not store or send that code anywhere else. GitHub, as the web host, receives normal web request information such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Zoom's handling of your data is covered by <a href="https://www.zoom.com/en/trust/privacy/privacy-statement/">Zoom's Privacy Statement</a>.</p>
+<p>The app talks only to Zoom (to sign in and join meetings), to the sign-in service described above, and to NDI software on your network. It contains no analytics, advertising or tracking, and the developer never receives your data. During sign-in, Zoom sends your browser back through a page on this website (hosted by GitHub Pages), which passes a one-time sign-in code straight to the app on your computer; the page does not store or send that code anywhere else. GitHub, as the web host, receives normal web request information such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Zoom's handling of your data is covered by <a href="https://www.zoom.com/en/trust/privacy/privacy-statement/">Zoom's Privacy Statement</a>.</p>
 
 <h2 id="choices">Your choices</h2>
 <ul>
 <li>Sign out in the app, or remove the app from your Zoom account (Zoom App Marketplace, <b>Manage</b>, <b>Added Apps</b>, <b>Remove</b>), to stop its access.</li>
-<li>Delete the app's folder and the <code>%APPDATA%\ZoomSDK</code> folder to remove everything stored on your computer.</li>
+<li>Delete the app's folder, the <code>%LOCALAPPDATA%\SimpleSpeaker Feed</code> folder and the <code>%APPDATA%\ZoomSDK</code> folder to remove everything stored on your computer.</li>
 <li>Meeting hosts can decline or withdraw the recording permission at any time; the app then stops capturing.</li>
 </ul>
 
